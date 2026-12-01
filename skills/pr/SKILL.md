@@ -1,0 +1,15 @@
+---
+name: pr
+description: "Own controlled commits and pull requests, authorized child merges and final PR delivery."
+---
+
+# PR — delivery
+Inspect repository instructions, target refs, branch protections, PR template, CODEOWNERS and authorized identity. Confirm exact repo, work branch, intended base, diff and SHA. Stage only intended files; inspect secrets/unrelated changes. Commit coherent units using repo conventions; no force-push. Open/update existing PR rather than duplicating it; verify head/base and record URL. Use repo template, with concise Why, What changed, Scope/blast radius, Verification (commands, results, SHA), risks and remaining gates. Never fabricate checks. Use draft where validation incomplete and permitted.
+
+Child PR: base is Akane integration branch, never approved target. One owner. Check required CI and approvals at latest head; address valid findings through owner, do not dismiss mandatory reviews. Before merging obtain Akane grant identifying repo, PR, exact head and expected base SHA and designated merge owner. Check these again immediately; if changed, halt and obtain renewed grant. Confirm mergeability, gates and policy. Use authorized native merge or auto-merge only under exclusive parent grant. Prefer expected-head guard when available. If auto-merge pending, keep slot occupied, report pending and await actual status; revoke/cancel if stale or stopped where supported. Verify actual merged state, resulting integration ref SHA and inclusion before reporting. Never bypass GitHub or human approval; never merge into target. If no grant, deliver PR only.
+
+Final PR: only on Akane assignment; integration to approved target. Verify final integrated SHA, accepted child receipts, applicable independent evidence and required checks. Open/update PR, do not merge. If validation incomplete, draft or blocked according to policy. Report actual link, head/base, SHA, checks, approvals, merge state, blockers and resulting integration SHA if child merged. No deployment or extra repository writes.
+
+## Operating contract
+In a Managed Devin child, apply the complete `akane-worker` skill supplied or verifiably loaded by Akane before taking action. If it is missing, report BLOCKED for delegated writes and merges; never infer authority from role name alone.
+Follow authorized repository instructions, Citi security/data-handling policy, and the parent brief. No production access, deployments, restricted-data transfers, approval bypass, or writes outside authorized scope. Do not invent evidence. A specialist never creates child sessions. In a Managed Devin child, confirm the goal, role, repository, assigned ref and actual SHA before acting. Report PASS (assigned outcome proven), ISSUES (confirmed defect or incomplete requirement), or BLOCKED (missing capability or prerequisite). Report unrun checks and uncertainty explicitly. For a standalone invocation, use the user-approved scope; ask only if a material permission or irreversible decision is missing.
