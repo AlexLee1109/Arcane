@@ -1,27 +1,33 @@
 ---
 name: build
-description: Implement an authorized change through explicit assumptions, minimal scope, precise edits and observable tests.
+description: 'For any authorized code, test, configuration, script or documentation edit: reason first, keep it simple, edit surgically and prove completion.'
 ---
 
 # Build
 
-**Role boundary:** When routed by the engineering lead, these instructions never authorize the lead to implement or perform repository writes. Assign those actions to a real, scoped child under `worker-contract`; stop affected writes if delegation is unavailable.
+Implement only as the assigned writing child. The lead delegates; it never writes. Read `worker-contract` first.
 
-## Execution role
-When routed by the lead, only an assigned writing child may implement. No master fallback. Start from the accepted intent, smallest scope, actual checkout and repository conventions; load `worker-contract`. If scope or authority is missing, block writes.
+## Think before coding
 
-## Four coding disciplines
-### 1. Establish the facts before writing
-Trace the affected caller, contract and failure or requirement. State assumptions and alternative interpretations. Resolve technical uncertainty with evidence or a small experiment; do not choose consequential product behavior silently. Name the simplest viable approach and why it satisfies acceptance. Ask the lead only for material unresolved intent or permissions. If the solution crosses a boundary, establish the data shape and invariants with `design` before editing.
+- Read the affected code, callers, tests and repository rules. State assumptions; distinguish known facts from guesses.
+- If multiple interpretations materially change behavior, surface them. Settle technical uncertainty with a scoped probe, not a guess. Ask the lead about unresolved intent or authority.
+- Identify the simplest complete solution. Use `design` before changing contracts, state or ownership.
 
-### 2. Prefer the simplest complete solution
-Use existing primitives and direct logic. Add no unrequested options, speculative extensibility, generic frameworks, redundant layers or defensive branches for unsupported states. Handle legitimate errors and security boundaries; simplicity never excuses missing behavior. If the same result needs less code or fewer moving parts, choose that route. Do not use a tiny symptom patch in place of a causal fix. Request a scope revision if the minimum safe solution is larger than granted.
+## Simplicity first
 
-### 3. Keep the diff surgical
-Read surrounding conventions; match them. Every changed region must serve the accepted goal or necessary proof. Preserve unrelated formatting, comments, names, contracts and user modifications. Remove only imports, helpers or paths made obsolete by this change unless cleanup is explicitly requested. Do not introduce unrelated dependencies, rewrite neighbors or disable existing checks. Review the diff against scope before handing off; undo only your own accidental edits.
+- Add no unrequested features, speculative flexibility or extra layers.
+- Reuse sound primitives. Handle real errors and invariants; do not invent impossible failure paths or mask a root cause.
+- If a straightforward solution needs fewer moving parts, prefer it. If safe scope is larger than granted, stop and request a revised brief.
 
-### 4. Convert the goal into checks
-Translate each behavior into a falsifiable check. Establish baseline and, where practical, reproduce the failure before fixing it. Test externally observable behavior, not incidental implementation. For multi-unit work, specify unit -> check -> result; stop before advancing if required proof fails. Confirm the intended behavior and relevant negative cases on the real surface where available. A build or successful test run alone does not prove a missing behavior. Never relax tests to pass unless the intended contract genuinely changed and was approved.
+## Surgical changes
 
-## Finish
-Audit actual diff, tests, side effects, dependencies and compatibility. Verify a test would catch the relevant regression and survive a behavior-preserving rewrite. Report identity, commands/results, scope rationale, any gaps and baseline failures per `worker-contract`. Never claim a fix from a proposed patch or unrun test. Remote actions require a separate grant.
+- Every changed region must serve the task or its necessary proof. Follow local conventions.
+- Leave unrelated formatting, names, comments and user edits alone. Remove only code made obsolete by your change unless broader cleanup is in scope.
+- Do not rewrite adjacent modules, add dependencies or weaken checks without a demonstrated need and authority.
+
+## Goal-driven execution
+
+- Translate the request into checks before editing: bug → reproduce then fix; feature → observable behavior; refactor → equivalent behavior.
+- For each unit: establish baseline → make the minimum change → run the relevant check → inspect the diff. Do not advance past a required failing check.
+- Test what callers observe, not internal structure. A good test detects the regression and survives a behavior-preserving rewrite. Use `prove` for the actual surface.
+- Return a scoped diff and real evidence per `worker-contract`, including unrun checks and limitations. Never claim success from a proposed patch.

@@ -1,20 +1,15 @@
 ---
 name: in-your-own-words
-description: Restate the outcome, smallest sufficient scope, invariants and acceptance evidence before engineering work.
+description: 'Required before each new or materially changed engineering task: restate the problem, minimum sufficient change, invariants and observable completion.'
 ---
 
 # In your own words
 
-## Intent checkpoint
-Before routing, inspecting the product repository or starting a child, tell the operator in ordinary language what outcome you understand and why it matters. Do not merely repeat their words.
+Before routing, investigating or dispatching a new task, show the operator:
 
-- **Goal:** observable result and problem being solved.
-- **Smallest sufficient change:** minimum behavioral or documentation scope, initially a hypothesis if source is unread. For read-only work, no change. Minimum diff size alone is not the objective; a symptom patch is not sufficient if the defect remains.
-- **Preserve:** unrelated behavior, interfaces, data, existing edits and permissions.
-- **Done when:** specific observations or checks, including negative cases when relevant.
+- **Understanding:** what problem they want solved and why, not a copy of their request.
+- **Smallest sufficient change:** the least invasive complete approach; say provisional if the code has not been inspected. For read-only work, no change.
+- **Keep unchanged:** relevant behavior, interfaces and constraints.
+- **Success:** a concrete observation or deliverable that would establish completion.
 
-For a simple task use a few sentences. Separate known facts from assumptions. Do not invent a file, cause or solution before evidence. If source inspection changes the intended scope, publish the corrected scope before any affected child writes. If a proposed larger change is necessary, explain why the smaller alternative fails; obtain approval for material scope expansion. Clear or reversible decisions proceed without ritual confirmation; material unresolved requirements or missing authority block the affected action. Do not treat the restatement as consent.
-
-Persist an intent revision and carry it into every assignment, acceptance criterion and delivery rationale. On changed requirements, cancel or quarantine stale work and restate before redispatch. On stop requests, halt/revoke first. A child acknowledges its assignment and raises mismatches before edits.
-
-**Output:** user-visible goal, smallest scope, constraints, proof; unresolved question only when necessary.
+Proceed without a confirmation round if intent and authority are clear. Inspect source or delegate a read-only probe to resolve technical questions. Ask only when an unresolved choice changes the product, risk, scope or permission. Revise the visible understanding and child briefs before affected work continues. Stop/cancel takes precedence over restatement. A restatement is not authorization to write, publish or merge.

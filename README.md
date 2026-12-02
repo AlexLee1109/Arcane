@@ -1,13 +1,13 @@
 # Engineering Agent Skills
 
-A general-purpose engineering orchestration framework for AI coding agents. The lead coordinates software work; native child sessions execute all changes. One entry point selects the relevant workflow and engineering methods according to intent, risk and available capabilities.
+A general-purpose engineering orchestration framework for AI coding agents. The lead coordinates software work; native child sessions execute all changes. One entry point selects the relevant playbook and engineering methods according to intent, risk and available capabilities.
 
 ## Operating model
 
 ```mermaid
 flowchart TD
     A[User request] --> B[Lead: restate goal and smallest sufficient change]
-    B --> C[Select workflow and establish acceptance]
+    B --> C[Select playbook and establish acceptance]
     C --> D{Read-only task?}
     D -->|Yes| E[Inspect or delegate analysis]
     D -->|No| F[Assign real child with scoped ownership]
@@ -27,47 +27,76 @@ Every new task begins with an explicit restatement of the outcome, minimum suffi
 
 Implementation children establish facts before editing, avoid speculative abstractions, keep diffs focused and verify each coherent unit. Reviews are evidence-based; consequential changes require separate verification. Repository operations follow the user's scope and existing protections. Local changes do not imply remote writes. The final target PR is never automatically merged.
 
+## Pull request standard
+
+Authorized pull requests are opened ready for review by default. Titles use `type(scope): subject`. Bodies are limited to 40 lines with ordered `##` sections: **Why**, **What changed**, **Scope**, **Tradeoffs**, **Blast Radius**, and **Verification**. Empty sections are omitted; detailed evidence belongs in linked, authorized files or comments. Required repository templates and approval policies take precedence. The child owns its PR; the lead audits the result and assigns any corrections.
+
+## Repository organization
+
+The master owns the playbook references; specialists remain reusable. The lead reads the selected playbook and passes child-specific instructions with the brief. The playbook files are not separate discoverable skills. If a host exposes only registered skill text rather than repository files, reference access must be established before use.
+
+```text
+.agents/skills/
+  engineering-lead/
+    SKILL.md
+    worker.md
+    references/
+      session-control.md
+      decision-log.md
+    playbooks/
+      feature.md
+      bug-fix.md
+      experiment.md
+      swarm.md
+      ...
+  in-your-own-words/SKILL.md
+  build/SKILL.md
+  design/SKILL.md
+  prove/SKILL.md
+  ...
+```
+
 ## Skill catalog
 
-35 independently described skills: 5 core coordination skills, 17 workflows and 13 specialists. Only the relevant procedures are loaded for a task.
+35 instruction documents: 15 discoverable skills (including the master and intent skill), 17 bundled playbooks, one shared worker contract, and two coordination references. Only the relevant procedures are loaded for a task.
 
 ### Core coordination
 
-| Skill | Responsibility |
+| Component | Responsibility |
 |---|---|
-| [`engineering-lead`](.agents/skills/engineering-lead/SKILL.md) | Single entry point for software engineering: restate intent, choose the smallest sufficient change, coordinate native child sessions, verify evidence and control delivery. Never implement. |
-| [`in-your-own-words`](.agents/skills/in-your-own-words/SKILL.md) | Restate the outcome, smallest sufficient scope, invariants and acceptance evidence before engineering work. |
-| [`worker-contract`](.agents/skills/worker-contract/SKILL.md) | Shared execution and evidence contract for every native child session; enforce scoped ownership and permissions. |
-| [`session-control`](.agents/skills/session-control/SKILL.md) | Coordinate native child creation, messaging, status, cancellation, ownership and bounded recovery. |
-| [`decision-log`](.agents/skills/decision-log/SKILL.md) | Maintain compact durable task decisions and evidence for extended or multi-session work. |
+| [`engineering-lead`](.agents/skills/engineering-lead/SKILL.md) | Use for any software engineering request or when asked to coordinate development. Understand the goal, select the smallest sufficient change, delegate every edit, and accept evidence. |
+| [`in-your-own-words`](.agents/skills/in-your-own-words/SKILL.md) | Required before each new or materially changed engineering task: restate the problem, minimum sufficient change, invariants and observable completion. |
+| [`worker-contract`](.agents/skills/engineering-lead/worker.md) | Read at the start of every assigned native child session. Establish scope, ownership, permissions, execution and evidence. |
+| [`session-control`](.agents/skills/engineering-lead/references/session-control.md) | Create, message, monitor, reconcile and cancel real native child sessions; track ownership, artifacts and bounded recovery. |
+| [`decision-log`](.agents/skills/engineering-lead/references/decision-log.md) | Maintain compact durable task decisions and evidence for extended or multi-session work. |
 
-### Workflows
+### Playbooks
 
-| Skill | Responsibility |
+| Playbook | Responsibility |
 |---|---|
-| [`workflow-feature`](.agents/skills/workflow-feature/SKILL.md) | Coordinate delivery of requested behavior through minimal design, child implementation and observable acceptance. |
-| [`workflow-bug-fix`](.agents/skills/workflow-bug-fix/SKILL.md) | Coordinate reproduction, causal investigation, smallest corrective child patch and regression proof. |
-| [`workflow-refactoring`](.agents/skills/workflow-refactoring/SKILL.md) | Coordinate behavior-preserving reductions in complexity and maintenance cost. |
-| [`workflow-investigation`](.agents/skills/workflow-investigation/SKILL.md) | Explain how or why software behaves using source, history and independently gathered evidence. |
-| [`workflow-review`](.agents/skills/workflow-review/SKILL.md) | Coordinate read-only evidence-based review of an identified design or diff. |
-| [`workflow-testing`](.agents/skills/workflow-testing/SKILL.md) | Coordinate additions or improvements to tests that detect behavior regressions. |
-| [`workflow-documentation`](.agents/skills/workflow-documentation/SKILL.md) | Coordinate accurate, scoped documentation or technical-writing work. |
-| [`workflow-performance`](.agents/skills/workflow-performance/SKILL.md) | Coordinate measured optimization based on an agreed workload and correctness bar. |
-| [`workflow-security`](.agents/skills/workflow-security/SKILL.md) | Coordinate authorized security assessment or narrow remediation with independent negative testing. |
-| [`workflow-migration`](.agents/skills/workflow-migration/SKILL.md) | Coordinate dependency, API, data or platform migrations in recoverable verified units. |
-| [`workflow-autonomous`](.agents/skills/workflow-autonomous/SKILL.md) | Coordinate a bounded multi-phase program of child-owned tasks and evidence-based milestones. |
-| [`workflow-delivery`](.agents/skills/workflow-delivery/SKILL.md) | Coordinate authorized branch, PR, CI and integration actions through dedicated children. |
-| [`workflow-recovery`](.agents/skills/workflow-recovery/SKILL.md) | Pause, resume or recover actual session state without duplicate writes or stale authority. |
-| [`workflow-experiment`](.agents/skills/workflow-experiment/SKILL.md) | Resolve technical uncertainty through a small isolated child experiment or compare materially different approaches using common evidence. |
-| [`workflow-swarm`](.agents/skills/workflow-swarm/SKILL.md) | Coordinate independent parallel investigations, reviews or disjoint implementation lanes. |
-| [`workflow-evaluation`](.agents/skills/workflow-evaluation/SKILL.md) | Evaluate skill or agent effectiveness with controlled tasks, common scoring and actual traces. |
-| [`workflow-improvement`](.agents/skills/workflow-improvement/SKILL.md) | Convert recurring agent mistakes into durable, scoped safeguards and skill improvements. |
+| [`playbook-feature`](.agents/skills/engineering-lead/playbooks/feature.md) | Use to add or change behavior. Establish the contract, delegate the smallest complete implementation, and prove it at the consumer surface. |
+| [`playbook-bug-fix`](.agents/skills/engineering-lead/playbooks/bug-fix.md) | Use for defects and regressions. Reproduce, eliminate hypotheses, correct the causal mechanism and verify the same surface. |
+| [`playbook-refactoring`](.agents/skills/engineering-lead/playbooks/refactoring.md) | Coordinate behavior-preserving reductions in complexity and maintenance cost. |
+| [`playbook-investigation`](.agents/skills/engineering-lead/playbooks/investigation.md) | Explain how or why software behaves using source, history and independently gathered evidence. |
+| [`playbook-review`](.agents/skills/engineering-lead/playbooks/review.md) | Coordinate read-only evidence-based review of an identified design or diff. |
+| [`playbook-testing`](.agents/skills/engineering-lead/playbooks/testing.md) | Coordinate additions or improvements to tests that detect behavior regressions. |
+| [`playbook-documentation`](.agents/skills/engineering-lead/playbooks/documentation.md) | Coordinate accurate, scoped documentation or technical-writing work. |
+| [`playbook-performance`](.agents/skills/engineering-lead/playbooks/performance.md) | Coordinate measured optimization based on an agreed workload and correctness bar. |
+| [`playbook-security`](.agents/skills/engineering-lead/playbooks/security.md) | Coordinate authorized security assessment or narrow remediation with independent negative testing. |
+| [`playbook-migration`](.agents/skills/engineering-lead/playbooks/migration.md) | Coordinate dependency, API, data or platform migrations in recoverable verified units. |
+| [`playbook-autonomous`](.agents/skills/engineering-lead/playbooks/autonomous.md) | Coordinate a bounded multi-phase program of child-owned tasks and evidence-based milestones. |
+| [`playbook-delivery`](.agents/skills/engineering-lead/playbooks/delivery.md) | Use only for authorized repository delivery: branches, PRs, CI, review feedback and controlled child integration. |
+| [`playbook-recovery`](.agents/skills/engineering-lead/playbooks/recovery.md) | Pause, resume or recover actual session state without duplicate writes or stale authority. |
+| [`playbook-experiment`](.agents/skills/engineering-lead/playbooks/experiment.md) | Use when an observable experiment can settle technical uncertainty or compare materially different viable approaches. |
+| [`playbook-swarm`](.agents/skills/engineering-lead/playbooks/swarm.md) | Use when independent workstreams can run in parallel: investigations, disjoint implementation, verification or review. |
+| [`playbook-evaluation`](.agents/skills/engineering-lead/playbooks/evaluation.md) | Evaluate skill or agent effectiveness with controlled tasks, common scoring and actual traces. |
+| [`playbook-improvement`](.agents/skills/engineering-lead/playbooks/improvement.md) | Convert recurring agent mistakes into durable, scoped safeguards and skill improvements. |
 
 ### Specialists
 
 | Skill | Responsibility |
 |---|---|
-| [`build`](.agents/skills/build/SKILL.md) | Implement an authorized change through explicit assumptions, minimal scope, precise edits and observable tests. |
+| [`build`](.agents/skills/build/SKILL.md) | For any authorized code, test, configuration, script or documentation edit: reason first, keep it simple, edit surgically and prove completion. |
 | [`design`](.agents/skills/design/SKILL.md) | Choose minimal domain models, data shapes, interfaces and ownership before cross-boundary changes. |
 | [`trace`](.agents/skills/trace/SKILL.md) | Find root causes using runtime reproduction, discriminating hypotheses and regression history. |
 | [`prove`](.agents/skills/prove/SKILL.md) | Demonstrate observable behavior on an identified artifact and distinguish verified from unverified. |
@@ -84,7 +113,7 @@ Implementation children establish facts before editing, avoid speculative abstra
 ## Further reading
 
 - [Architecture and responsibilities](docs/README.md)
-- [Workflow examples and selection](docs/WORKFLOWS.md)
+- [Playbook examples and selection](docs/PLAYBOOKS.md)
 - [Skill reference and dispatch contracts](docs/SKILLS.md)
 - [Behavioral acceptance scenarios](TESTS.md)
 - [Validation status](VALIDATION.md)
