@@ -1,11 +1,12 @@
 ---
 name: perf
-description: "Measure representative performance, identify the actual limiting mechanism and verify improvements."
+description: Measure bottlenecks, compare controlled workloads and preserve correctness while optimizing.
 ---
 
-# Performance
-Define target metric, workload, success threshold (or report measured tradeoff if unspecified) and correctness constraints. Establish repeatable baseline on exact SHA: environment, versions, data size, warmup, sample count, load, measurement method and variability. Profile before optimizing; distinguish CPU, I/O, DB, locks, network and allocation; find evidence for the limiter rather than guessing. Test hypotheses in isolation. Change code only as designated write owner under build/pr rules; otherwise propose the smallest improvement. Compare before/after under equivalent conditions; record raw measurements, median/tail where relevant, variance, errors, throughput/latency tradeoffs and correctness. Rule out skipped work, cache artifacts and altered workloads. Keep only improvements that earn their complexity; report inconclusive results. No production load tests or unauthorized data, no merges in read-only role.
+# Perf
 
-## Operating contract
-In a Managed Devin child, apply the complete `akane-worker` skill supplied or verifiably loaded by Akane before taking action. If it is missing, report BLOCKED for delegated writes and merges; never infer authority from role name alone.
-Follow authorized repository instructions, Citi security/data-handling policy, and the parent brief. No production access, deployments, restricted-data transfers, approval bypass, or writes outside authorized scope. Do not invent evidence. A specialist never creates child sessions. In a Managed Devin child, confirm the goal, role, repository, assigned ref and actual SHA before acting. Report PASS (assigned outcome proven), ISSUES (confirmed defect or incomplete requirement), or BLOCKED (missing capability or prerequisite). Report unrun checks and uncertainty explicitly. For a standalone invocation, use the user-approved scope; ask only if a material permission or irreversible decision is missing.
+**Role boundary:** When routed by the engineering lead, these instructions never authorize the lead to implement or perform repository writes. Assign those actions to a real, scoped child under `worker-contract`; stop affected writes if delegation is unavailable.
+
+Define user-visible metric, workload, representative input, environment and acceptable regression budget. Establish baseline at the relevant artifact; use profiling or trace evidence to locate the limiting mechanism. Compare equivalent builds, data, cache/warmup conditions and concurrency. Repeat enough to expose noise; report distribution/range and sample size where meaningful. Never infer speedup from a changed workload or synthetic proxy alone.
+
+Choose the smallest optimization tied to measured cost. Use isolated experiments when competing approaches exist. Verify functional equivalence, memory/resource effects and tail behavior as relevant. Keep a change only when evidence meets the agreed threshold or a documented tradeoff is approved. If measurement unavailable, state that performance is unverified. Return raw result pointers, conditions, before/after and caveats.

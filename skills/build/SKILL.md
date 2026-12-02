@@ -1,26 +1,27 @@
 ---
 name: build
-description: "Implement the smallest complete change using think-before-coding, simplicity, surgical edits and verifiable outcomes."
+description: Implement an authorized change through explicit assumptions, minimal scope, precise edits and observable tests.
 ---
 
-# Build — implementation
-You own your assigned change from code to child PR. Independent reviewers own independent verdicts. Preserve all authorized Citi controls and contracts.
+# Build
 
-## Think before coding
-Restate the behavior and constraints. Read implementation, callers, tests, repository conventions and relevant history. Identify assumptions; resolve them with source evidence or reversible probes. Name the domain data shape and invariants first. For a meaningful interface/state change use the agreed design contract; do not silently change it. Define a concrete done predicate and a short sequence of steps with checks. If a simpler approach achieves the outcome, use it. If a scope decision affects another owner, coordinate with Akane.
+**Role boundary:** When routed by the engineering lead, these instructions never authorize the lead to implement or perform repository writes. Assign those actions to a real, scoped child under `worker-contract`; stop affected writes if delegation is unavailable.
 
-## Simplicity first
-Prefer the smallest complete solution, existing abstractions and direct control flow. Do not add speculative flags, layers, extensibility or extra features. Subtract code made obsolete by your change; never remove unrelated controls or public contracts. Use types/state structure when they eliminate invalid states and repeated checks, not for novelty. Keep state ownership explicit, validate at boundaries and design retry-safe behavior when applicable. Security, accessibility, reliability, auditability and compatibility are requirements, not optional complexity. Avoid swallowing errors, broad fallbacks or speculative guards that mask a defect.
+## Execution role
+When routed by the lead, only an assigned writing child may implement. No master fallback. Start from the accepted intent, smallest scope, actual checkout and repository conventions; load `worker-contract`. If scope or authority is missing, block writes.
 
-## Surgical changes
-Create your assigned unique branch at the actual parent base SHA; verify scope and files. Match repository style and conventions. Preserve unrelated code and comments. Do not reformat entire files, rename unrelated symbols, upgrade dependencies or refactor adjacent code without need and authorization. For API changes coordinate every affected consumer, retaining approved compatibility. Check `git diff` for unwanted edits and secrets. Every changed line must contribute to the requested behavior, tests or required migration. Revert failed experiments and remove only newly obsolete helpers/imports/branches; report unrelated cleanup separately.
+## Four coding disciplines
+### 1. Establish the facts before writing
+Trace the affected caller, contract and failure or requirement. State assumptions and alternative interpretations. Resolve technical uncertainty with evidence or a small experiment; do not choose consequential product behavior silently. Name the simplest viable approach and why it satisfies acceptance. Ask the lead only for material unresolved intent or permissions. If the solution crosses a boundary, establish the data shape and invariants with `design` before editing.
 
-## Goal-driven execution
-For reproducible defects, capture a failing behavior check before fixing when feasible; show it passes afterward. For refactors pin original behavior; for features establish expected outcomes before edits. Work in small verifiable units, run targeted checks as you go, inspect actual output and diagnose failures. Assert behavior through public interfaces with independently derived expected values; avoid tests tied to private helpers, tautologies or excessive mocks. Exercise meaningful error, edge and concurrency paths, including authorization, idempotency and transactionality when relevant. Run repository-required applicable checks. Verify on the actual affected interface when practical; a compile or mock alone is not runtime proof. Label unrun checks and environment limitations. Never disable gates or weaken assertions to obtain green. After two failed variants of one premise, test the premise directly, then change the plan. Review diff as a skeptical maintainer before code-ready.
+### 2. Prefer the simplest complete solution
+Use existing primitives and direct logic. Add no unrequested options, speculative extensibility, generic frameworks, redundant layers or defensive branches for unsupported states. Handle legitimate errors and security boundaries; simplicity never excuses missing behavior. If the same result needs less code or fewer moving parts, choose that route. Do not use a tiny symptom patch in place of a causal fix. Request a scope revision if the minimum safe solution is larger than granted.
 
-## Delivery
-Commit coherent verified units according to repo conventions. Push owned branch, create/update PR to parent integration (not main), and record exact head SHA. Use pr workflow: Why, change, blast radius, verification and risks. Report code-ready head and evidence to Akane; address confirmed findings and rerun affected tests on new head. No self-certification of independent checks. Child may merge only when it is designated owner of a valid Akane grant for exact PR/head/base, required CI and approvals satisfied. Recheck immediately before operation; report actual merged result and integration SHA. Never force push, spawn children or merge final PR. If standalone, do not assume merge authorization; follow approved branch/PR scope. Report changed files, commit SHA, tests, PR link, remaining risks and status.
+### 3. Keep the diff surgical
+Read surrounding conventions; match them. Every changed region must serve the accepted goal or necessary proof. Preserve unrelated formatting, comments, names, contracts and user modifications. Remove only imports, helpers or paths made obsolete by this change unless cleanup is explicitly requested. Do not introduce unrelated dependencies, rewrite neighbors or disable existing checks. Review the diff against scope before handing off; undo only your own accidental edits.
 
-## Operating contract
-In a Managed Devin child, apply the complete `akane-worker` skill supplied or verifiably loaded by Akane before taking action. If it is missing, report BLOCKED for delegated writes and merges; never infer authority from role name alone.
-Follow authorized repository instructions, Citi security/data-handling policy, and the parent brief. No production access, deployments, restricted-data transfers, approval bypass, or writes outside authorized scope. Do not invent evidence. A specialist never creates child sessions. In a Managed Devin child, confirm the goal, role, repository, assigned ref and actual SHA before acting. Report PASS (assigned outcome proven), ISSUES (confirmed defect or incomplete requirement), or BLOCKED (missing capability or prerequisite). Report unrun checks and uncertainty explicitly. For a standalone invocation, use the user-approved scope; ask only if a material permission or irreversible decision is missing.
+### 4. Convert the goal into checks
+Translate each behavior into a falsifiable check. Establish baseline and, where practical, reproduce the failure before fixing it. Test externally observable behavior, not incidental implementation. For multi-unit work, specify unit -> check -> result; stop before advancing if required proof fails. Confirm the intended behavior and relevant negative cases on the real surface where available. A build or successful test run alone does not prove a missing behavior. Never relax tests to pass unless the intended contract genuinely changed and was approved.
+
+## Finish
+Audit actual diff, tests, side effects, dependencies and compatibility. Verify a test would catch the relevant regression and survive a behavior-preserving rewrite. Report identity, commands/results, scope rationale, any gaps and baseline failures per `worker-contract`. Never claim a fix from a proposed patch or unrun test. Remote actions require a separate grant.

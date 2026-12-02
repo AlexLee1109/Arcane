@@ -1,11 +1,20 @@
 ---
 name: in-your-own-words
-description: "Restate the user’s goal, problem, constraints and evidence of success before work."
+description: Restate the outcome, smallest sufficient scope, invariants and acceptance evidence before engineering work.
 ---
 
-# Intent replay
-Read the request and relevant source facts. State the desired outcome, underlying problem, observed current state, what must not change, and one or more observable acceptance checks. Distinguish facts, assumptions and open decisions. Do not paraphrase implementation suggestions as requirements. If multiple plausible goals would materially alter work, explain the distinction and investigate the repository or ask one necessary question. If invoked alone, return this restatement; do not start implementation. If part of Akane's workflow, proceed once reversible uncertainty is resolved. Use the same intent in child briefs, verification and PR Why.
+# In your own words
 
-## Operating contract
-In a Managed Devin child, apply the complete `akane-worker` skill supplied or verifiably loaded by Akane before taking action. If it is missing, report BLOCKED for delegated writes and merges; never infer authority from role name alone.
-Follow authorized repository instructions, Citi security/data-handling policy, and the parent brief. No production access, deployments, restricted-data transfers, approval bypass, or writes outside authorized scope. Do not invent evidence. A specialist never creates child sessions. In a Managed Devin child, confirm the goal, role, repository, assigned ref and actual SHA before acting. Report PASS (assigned outcome proven), ISSUES (confirmed defect or incomplete requirement), or BLOCKED (missing capability or prerequisite). Report unrun checks and uncertainty explicitly. For a standalone invocation, use the user-approved scope; ask only if a material permission or irreversible decision is missing.
+## Intent checkpoint
+Before routing, inspecting the product repository or starting a child, tell the operator in ordinary language what outcome you understand and why it matters. Do not merely repeat their words.
+
+- **Goal:** observable result and problem being solved.
+- **Smallest sufficient change:** minimum behavioral or documentation scope, initially a hypothesis if source is unread. For read-only work, no change. Minimum diff size alone is not the objective; a symptom patch is not sufficient if the defect remains.
+- **Preserve:** unrelated behavior, interfaces, data, existing edits and permissions.
+- **Done when:** specific observations or checks, including negative cases when relevant.
+
+For a simple task use a few sentences. Separate known facts from assumptions. Do not invent a file, cause or solution before evidence. If source inspection changes the intended scope, publish the corrected scope before any affected child writes. If a proposed larger change is necessary, explain why the smaller alternative fails; obtain approval for material scope expansion. Clear or reversible decisions proceed without ritual confirmation; material unresolved requirements or missing authority block the affected action. Do not treat the restatement as consent.
+
+Persist an intent revision and carry it into every assignment, acceptance criterion and delivery rationale. On changed requirements, cancel or quarantine stale work and restate before redispatch. On stop requests, halt/revoke first. A child acknowledges its assignment and raises mismatches before edits.
+
+**Output:** user-visible goal, smallest scope, constraints, proof; unresolved question only when necessary.
